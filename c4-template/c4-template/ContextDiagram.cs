@@ -44,9 +44,16 @@ public class ContextDiagram : IDiagram
 
     public void ApplyStyles()
     {
+        var styles = Project.ViewSet.Configuration.Styles;
+    
+        // Basic Styles for every person
+        styles.Add(new ElementStyle(nameof(Tags.Person)) {Background = "#FF1420", Shape = Shape.RoundedBox, Color = "#FFFFFF"});
     }
 
     public void AddToProject()
     {
+        var contextView = Project.ViewSet.CreateSystemContextView(MainSystem, "Main System Context", "");
+        contextView.AddAllSoftwareSystems();
+        contextView.AddAllPeople();
     }
 }

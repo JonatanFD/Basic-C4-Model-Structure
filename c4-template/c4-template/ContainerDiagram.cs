@@ -34,15 +34,31 @@ public class ContainerDiagram : IDiagram
 
     public void AddToProject()
     {
+        var containerView = Project.ViewSet.CreateContainerView(Context.MainSystem, "Main System - Containers", "");
+        containerView.AddAllElements();
+        containerView.AddAllPeople();
     }
-
-
+    
     public void ApplyStyles()
     {
+        var styles = Project.ViewSet.Configuration.Styles;
+        
+        // Styles for Containers
+        styles.Add(new ElementStyle(nameof(WebApp)) { Background = "#6CB33F", Color = "#000000", Shape = Shape.WebBrowser });
+        styles.Add(new ElementStyle(nameof(ApiServer)) { Background = "#F3853C", Color = "#000000", Shape = Shape.RoundedBox });
+        styles.Add(new ElementStyle(nameof(Database)) { Background = "#F5DA81", Color = "#000000", Shape = Shape.Cylinder });
+        styles.Add(new ElementStyle(nameof(MessageBroker)) { Background = "#FCC73B", Color = "#000000", Shape = Shape.Cylinder });
     }
 
     public void Generate()
     {
+        Context.User1.Uses(WebApp, "Use");
+        Context.User2.Uses(WebApp, "Use");
+        Context.User3.Uses(WebApp, "Use");
+        WebApp.Uses(ApiServer, "Sends requests to", "HTTPS/REST");
+        ApiServer.Uses(Database, "Reads from and writes to", "JDBC");
+        ApiServer.Uses(MessageBroker, "Publishes events to", "Kafka Protocol");
+        MessageBroker.Uses(ApiServer, "Sends events to", "Kafka Protocol");
         
         ApplyStyles();
         AddToProject();

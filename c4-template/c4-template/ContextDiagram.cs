@@ -38,6 +38,13 @@ public class ContextDiagram : IDiagram
     public void Generate()
     {
         
+        User1.Uses(MainSystem, "Use");
+        User2.Uses(MainSystem, "Use");
+        User3.Uses(MainSystem, "Use");
+        
+        MainSystem.Uses(ExternalSystem1, "Use External System 1 for ...");
+        MainSystem.Uses(ExternalSystem2, "Use External System 2 for ...");
+        
         ApplyStyles();
         AddToProject();
     }
